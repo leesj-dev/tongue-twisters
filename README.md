@@ -13,7 +13,7 @@ Node.js 24 이상이 필요합니다.
 3. `npm run db:migrate`
 4. `npm run dev`
 
-GitHub 로그인에는 [OAuth 앱](https://github.com/settings/developers)이 필요합니다. 콜백 주소는 `<사이트 주소>/api/auth/callback/github`입니다. OAuth 앱에는 콜백 주소를 하나만 등록할 수 있으므로 로컬용과 운영용을 따로 만듭니다.
+GitHub 로그인에는 [OAuth 앱](https://github.com/settings/developers)이 필요합니다. 콜백 주소는 `<사이트 주소>/api/auth/callback/github`입니다. 로컬에서도 로그인하려면 같은 앱에 `http://localhost:3000/api/auth/callback/github`를 추가합니다.
 
 ## 구조
 
