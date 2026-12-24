@@ -34,7 +34,7 @@ export function ListingControls({ listing, authors, onChange }: Props) {
         value={listing.sort}
         options={sortOptions}
         onChange={sort => onChange({ sort })}
-        className="h-11 w-[98px]"
+        className="h-11 shrink-0"
       />
       <div className="ml-1 flex rounded-[10px] bg-[#f3ede5] p-[3px]">
         {viewOptions.map(({ value, label, Icon }) => (
