@@ -27,7 +27,10 @@
   --color-brand: #984621;
   --color-brand-dark: #492a1a;
   --color-tint: #f8ede5;
-  --color-bar: #a64227;
+  --color-bar: #d9824f;
+  --color-banner: #1a0d07;
+  --color-banner-muted: #cdb5a4;
+  --color-cream: #fffaf2;
   --color-highlight: #ffdbac;
 
   --animate-flash: flash 900ms ease-out;
@@ -35,6 +38,14 @@
     from {
       background-color: #f5dfbc;
     }
+  }
+}
+
+@utility page-width {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+  @variant md {
+    width: min(1040px, 100% - 128px);
   }
 }
 

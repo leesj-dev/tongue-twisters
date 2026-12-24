@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react'
 const variants = {
   primary: 'min-w-[clamp(82px,9vw,110px)] border-brand-dark bg-brand-dark text-white',
   secondary: 'min-w-[clamp(82px,9vw,110px)] border-[#ded6ce] bg-white',
+  onBanner: 'border-transparent bg-cream/12 text-cream hover:bg-cream/20',
   danger: 'border-transparent bg-white text-[#983928]',
 }
 

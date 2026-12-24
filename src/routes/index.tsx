@@ -1,9 +1,8 @@
 import { createFileRoute, stripSearchParams } from '@tanstack/react-router'
 import { useDeferredValue, useMemo } from 'react'
-import { AccountBar } from '../components/AccountBar'
 import { Header } from '../components/Header'
 import { ListingControls } from '../components/ListingControls'
-import { Timeline } from '../components/Timeline'
+import { ListingSummary } from '../components/ListingSummary'
 import { TwisterGrid } from '../components/TwisterGrid'
 import { defaultListing, listingSchema, listTwisters, type Listing } from '../domain/listing'
 import { authorsOf } from '../domain/twister'
@@ -24,6 +23,7 @@ export const Route = createFileRoute('/')({
 function Home() {
   const { twisters, viewer } = Route.useLoaderData()
   const listing = Route.useSearch()
+  const canEdit = !!viewer?.contributor
   const navigate = Route.useNavigate()
   const deferred = useDeferredValue(listing)
 
@@ -34,17 +34,16 @@ function Home() {
     navigate({ search: previous => ({ ...previous, ...change }), replace: true, resetScroll: false })
 
   return (
-    <main className="mx-auto my-4 w-[min(1120px,92%)] sm:my-9">
-      <Header />
-      <Timeline twisters={twisters} />
-      <ListingControls listing={listing} authors={authors} onChange={changeListing} />
-      <AccountBar viewer={viewer}>
-        <p aria-live="polite" className="text-lg font-bold max-sm:text-base">
-          {deferred.q.trim() || deferred.author ? '검색 결과' : '전체'}{' '}
-          <span className="text-brand">{visible.length}</span>개
-        </p>
-      </AccountBar>
-      <TwisterGrid twisters={visible} view={listing.view} term={deferred.q.trim()} canEdit={!!viewer?.contributor} />
-    </main>
+    <>
+      <Header viewer={viewer} twisters={twisters} />
+      <main className="page-width pb-16">
+        <ListingControls listing={listing} authors={authors} onChange={changeListing} />
+        <ListingSummary canEdit={canEdit}>
+          {deferred.q.trim() || deferred.author ? '검색 결과' : '전체'} <span className="text-brand">{visible.length}</span>
+          개
+        </ListingSummary>
+        <TwisterGrid twisters={visible} view={listing.view} term={deferred.q.trim()} canEdit={canEdit} />
+      </main>
+    </>
   )
 }

@@ -18,23 +18,25 @@ export function ListingControls({ listing, authors, onChange }: Props) {
   const authorOptions = [{ value: EVERYONE, label: '기여자 전체' }, ...authors.map(name => ({ value: name, label: name }))]
 
   return (
-    <search className="mt-6 flex gap-2.5 max-md:mt-4 max-md:flex-wrap max-md:gap-[7px]">
+    <search className="relative -mt-[30px] flex flex-wrap items-center gap-1 rounded-[14px] bg-white p-2 shadow-[0_6px_24px_#3a200f24]">
       <SearchField initialValue={listing.q} onChange={q => onChange({ q })} />
       <Select
+        variant="plain"
         label="기여자"
         value={listing.author || EVERYONE}
         options={authorOptions}
         onChange={author => onChange({ author: author === EVERYONE ? '' : author })}
-        className="h-[46px] w-[135px] max-md:flex-1"
+        className="h-11 w-[128px] max-md:flex-1"
       />
       <Select
+        variant="plain"
         label="정렬"
         value={listing.sort}
         options={sortOptions}
         onChange={sort => onChange({ sort })}
-        className="h-[46px] w-[109px] max-md:w-[94px]"
+        className="h-11 w-[98px]"
       />
-      <div className="flex">
+      <div className="ml-1 flex rounded-[10px] bg-[#f3ede5] p-[3px]">
         {viewOptions.map(({ value, label, Icon }) => (
           <button
             key={value}
@@ -43,7 +45,7 @@ export function ListingControls({ listing, authors, onChange }: Props) {
             aria-label={label}
             aria-pressed={listing.view === value}
             onClick={() => onChange({ view: value })}
-            className="grid h-[46px] w-[45px] place-items-center border border-control bg-white text-[#342821] first:rounded-l-[11px] last:-ml-px last:rounded-r-[11px] hover:bg-[#eee4da] aria-pressed:bg-[#f7e1d5] aria-pressed:text-[#622612] max-md:w-[39px]"
+            className="grid h-[38px] w-[42px] place-items-center rounded-lg text-muted hover:text-ink aria-pressed:bg-white aria-pressed:text-brand"
           >
             <Icon />
           </button>
@@ -58,13 +60,13 @@ function SearchField({ initialValue, onChange }: { initialValue: string; onChang
   const [text, setText] = useState(initialValue)
 
   return (
-    <label className="flex h-[46px] min-w-0 flex-1 items-center gap-3 rounded-[11px] border border-control bg-white px-3.5 text-[#342821] focus-within:outline-3 focus-within:outline-[#c6926f] max-md:flex-[1_0_100%]">
+    <label className="flex h-11 min-w-0 flex-1 items-center gap-3 rounded-[10px] px-3 text-muted focus-within:outline-2 focus-within:outline-[#c6926f] max-md:flex-[1_0_100%]">
       <SearchIcon />
       <input
         type="search"
         placeholder="단어나 문장 검색"
         aria-label="단어나 문장 검색"
-        className="h-full min-w-0 flex-1 outline-none placeholder:text-[#83776e]"
+        className="h-full min-w-0 flex-1 text-ink outline-none placeholder:text-muted"
         value={text}
         onChange={event => {
           setText(event.target.value)

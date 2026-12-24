@@ -1,12 +1,23 @@
-export function Header() {
+import type { Twister } from '../domain/twister'
+import type { Viewer } from '../functions/twisters'
+import { Account } from './Account'
+import { Timeline } from './Timeline'
+
+export function Header({ viewer, twisters }: { viewer: Viewer; twisters: Twister[] }) {
   return (
-    <header className="rounded-[18px] bg-linear-110 from-[#0d0705] to-[#231109] px-3.5 pt-[30px] pb-[34px] text-center max-md:px-2 max-md:py-6">
-      <h1
-        lang="en"
-        className="font-display text-[clamp(2.1rem,10.8vw,5.8rem)] leading-[1.08] tracking-[-.055em] text-[#fffaf2] max-sm:text-[10.2vw]"
-      >
-        tongue twisters
-      </h1>
+    <header className="overflow-x-clip bg-banner pb-[62px] text-cream">
+      <div className="page-width pt-5">
+        <div className="flex flex-col items-end gap-4 sm:flex-row-reverse sm:items-start sm:justify-between">
+          <Account viewer={viewer} />
+          <h1
+            lang="en"
+            className="self-start font-display text-[clamp(2.9rem,9.4vw,7rem)] leading-[1.06] tracking-[-.055em] whitespace-nowrap sm:pt-7"
+          >
+            tongue twisters
+          </h1>
+        </div>
+        <Timeline twisters={twisters} />
+      </div>
     </header>
   )
 }

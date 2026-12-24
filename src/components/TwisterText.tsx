@@ -3,12 +3,16 @@ import { useMemo, useState } from 'react'
 import { findMatches } from '../domain/listing'
 import { segmentText, type Note, type TextPiece } from '../domain/twister'
 
+/** Hangul reads best when words stay whole, but Chinese and Japanese have no spaces to break at. */
+const breakingFor = (text: string) =>
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]{8}/u.test(text) ? 'break-normal' : 'break-keep'
+
 type Props = { text: string; notes: Note[]; term?: string; className?: string }
 
 export function TwisterText({ text, notes, term = '', className = '' }: Props) {
   const segments = useMemo(() => segmentText(text, notes, findMatches(text, term)), [text, notes, term])
   return (
-    <p className={`font-serif leading-[1.75] font-medium tracking-[-.025em] wrap-anywhere whitespace-pre-wrap ${className}`}>
+    <p className={`font-serif leading-[1.75] font-medium tracking-[-.025em] wrap-anywhere whitespace-pre-wrap ${breakingFor(text)} ${className}`}>
       {segments.map(({ note, pieces }, index) =>
         note ? <NoteMark key={index} note={note} pieces={pieces} /> : <Pieces key={index} pieces={pieces} />,
       )}

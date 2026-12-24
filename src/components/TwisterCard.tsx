@@ -1,7 +1,7 @@
 import { memo, useState, type MouseEvent } from 'react'
 import { authorsOf, firstDate, formatDate, latestVersion, type Twister } from '../domain/twister'
 import { EditPanel } from './editing/EditPanel'
-import { PencilIcon } from './icons'
+import { ChevronIcon, PencilIcon } from './icons'
 import { TwisterText } from './TwisterText'
 import { VersionHistory } from './VersionHistory'
 
@@ -30,14 +30,14 @@ export const TwisterCard = memo(function TwisterCard({ twister, term, canEdit }:
   return (
     <article
       onClick={hasHistory ? event => isPlainClick(event) && toggleHistory() : undefined}
-      className={`relative flex min-h-[184px] min-w-0 flex-col rounded-[14px] border bg-white px-6 pt-6 pb-3 shadow-[0_2px_5px_#2f1c0e06] max-md:px-[17px] max-md:pt-[19px] max-md:pb-2.5 ${showsHistory ? 'border-[#c3a38c]' : 'border-line'} ${hasHistory ? 'cursor-pointer hover:border-[#bca48c]' : ''}`}
+      className={`relative flex min-h-[156px] min-w-0 flex-col rounded-[14px] border border-line bg-white px-[26px] pt-6 pb-3.5 shadow-[0_2px_8px_#3a200f0a] max-md:min-h-[140px] max-md:px-5 max-md:pt-5 max-md:pb-3 ${hasHistory ? 'cursor-pointer hover:border-[#cdb5a4]' : ''}`}
     >
       {savedCount > 0 && <div key={savedCount} className="pointer-events-none absolute inset-0 -z-0 animate-flash rounded-[inherit]" />}
       <TwisterText
         text={text}
         notes={twister.notes}
         term={term}
-        className={`relative mb-4 text-[1.23rem] max-md:text-[1.1rem] ${collapsed ? 'line-clamp-5' : ''}`}
+        className={`relative mb-4 text-[1.3rem] max-md:text-[1.15rem] ${collapsed ? 'line-clamp-5' : ''}`}
       />
       {collapsible && !showsHistory && (
         <button
@@ -48,21 +48,22 @@ export const TwisterCard = memo(function TwisterCard({ twister, term, canEdit }:
           {showsAll ? '접기' : '더 보기'}
         </button>
       )}
-      <footer className="relative mt-auto flex min-h-9 flex-wrap items-center gap-1 text-sm font-medium text-[#80746a] tabular-nums max-md:text-[13px]">
-        <time dateTime={firstDate(twister)}>{formatDate(firstDate(twister))}</time>
-        <span className="ml-auto font-[550] text-[#614d41]">{authorsOf(twister).join(' · ')}</span>
-        {hasHistory ? (
+      <footer className="relative mt-auto flex min-h-9 flex-wrap items-center gap-2 text-sm text-muted tabular-nums">
+        <span className="font-semibold text-[#4a382e]">{authorsOf(twister).join(' · ')}</span>
+        <time dateTime={firstDate(twister)} className="mr-auto">
+          {formatDate(firstDate(twister))}
+        </time>
+        {hasHistory && (
           <button
             type="button"
             aria-expanded={showsHistory}
             aria-label={showsHistory ? '버전 접기' : '버전 펼치기'}
             onClick={toggleHistory}
-            className="flex h-9 items-center gap-1.5 rounded-[9px] p-[5px] text-[13px] after:size-1.5 after:-translate-y-0.5 after:rotate-45 after:border-r-[1.5px] after:border-b-[1.5px] hover:bg-[#eee4da] aria-expanded:after:translate-y-0.5 aria-expanded:after:rotate-225"
+            className="flex h-7 items-center gap-1 rounded-full bg-tint px-2.5 text-[13px] font-semibold text-[#86391a] hover:bg-[#f0dccd] aria-expanded:[&>svg]:rotate-180"
           >
             v{versionCount}
+            <ChevronIcon />
           </button>
-        ) : (
-          <span className="p-[5px] text-[13px]">v1</span>
         )}
         {canEdit && (
           <button

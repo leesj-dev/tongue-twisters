@@ -11,7 +11,7 @@ export function TwisterGrid({ twisters, view, term, canEdit }: Props) {
   return (
     <Tooltip.Provider delayDuration={0} skipDelayDuration={0}>
       <div
-        className={`grid items-start gap-[18px] max-md:gap-3 ${view === 'cards' ? 'md:grid-cols-2' : ''} grid-cols-[minmax(0,1fr)]`}
+        className={`grid grid-cols-[minmax(0,1fr)] gap-4 max-md:gap-3 ${view === 'cards' ? 'md:grid-cols-2' : ''}`}
       >
         {twisters.map(twister => (
           <TwisterCard key={twister.id} twister={twister} term={term} canEdit={canEdit} />
