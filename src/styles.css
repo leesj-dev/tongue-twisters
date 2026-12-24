@@ -1,0 +1,53 @@
+@import 'tailwindcss';
+@import '@fontsource/noto-serif-kr/500.css';
+
+@font-face {
+  font-family: 'Wanted Sans';
+  src: url('wanted-sans/fonts/webfonts/variable/complete/woff2/WantedSansVariable.woff2') format('woff2');
+  font-weight: 400 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Serif Display';
+  src: url('./assets/dm-serif-display.woff2') format('woff2');
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Wanted Sans', 'Apple SD Gothic Neo', sans-serif;
+  --font-serif: 'Noto Serif KR', serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
+
+  --color-paper: #f8f6f2;
+  --color-ink: #261d19;
+  --color-muted: #78665a;
+  --color-line: #e1dcd6;
+  --color-control: #d8d0c9;
+  --color-brand: #984621;
+  --color-brand-dark: #492a1a;
+  --color-tint: #f8ede5;
+  --color-bar: #a64227;
+  --color-highlight: #ffdbac;
+
+  --animate-flash: flash 900ms ease-out;
+  @keyframes flash {
+    from {
+      background-color: #f5dfbc;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid #c6926f;
+    outline-offset: 2px;
+  }
+}
