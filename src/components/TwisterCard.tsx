@@ -5,7 +5,7 @@ import { ChevronIcon, PencilIcon } from './icons'
 import { TwisterText } from './TwisterText'
 import { VersionHistory } from './VersionHistory'
 
-const isLong = (text: string) => text.length > 180 || text.split('\n').length > 5
+const isLong = (text: string) => text.length > 300 || text.split('\n').length > 8
 
 /** Clicks meant for a control or a text selection should not toggle the card. */
 const isPlainClick = (event: MouseEvent) =>
@@ -37,7 +37,7 @@ export const TwisterCard = memo(function TwisterCard({ twister, term, canEdit }:
         text={text}
         notes={twister.notes}
         term={term}
-        className={`relative mb-4 text-[1.3rem] max-md:text-[1.15rem] ${collapsed ? 'line-clamp-5' : ''}`}
+        className={`relative mb-4 text-[1.3rem] max-md:text-[1.15rem] ${collapsed ? 'line-clamp-8' : ''}`}
       />
       {collapsible && !showsHistory && (
         <button

@@ -62,8 +62,8 @@ describe('listing', () => {
   ]
   const ids = (options: Partial<typeof defaultListing>) => listTwisters(twisters, { ...defaultListing, ...options }).map(t => t.id)
 
-  test('sorts, keeping the original order for ties', () => {
-    expect(ids({})).toEqual([1, 2, 0])
+  test('sorts by the selected criterion', () => {
+    expect(ids({})).toEqual([2, 1, 0])
     expect(ids({ sort: 'oldest' })).toEqual([0, 1, 2])
     expect(ids({ sort: 'alphabetical' })).toEqual([1, 0, 2])
     expect(ids({ sort: 'shortest' })).toEqual([1, 2, 0])
@@ -73,8 +73,14 @@ describe('listing', () => {
     const revised = twister(3, '2020-01-01', '원문')
     revised.versions.push({ number: 2, date: '2026-01-01', author: '이승준', text: '새 버전' })
     const items = [...twisters, revised]
-    expect(listTwisters(items, defaultListing).map(t => t.id)).toEqual([3, 1, 2, 0])
+    expect(listTwisters(items, defaultListing).map(t => t.id)).toEqual([3, 2, 1, 0])
     expect(listTwisters(items, { ...defaultListing, sort: 'oldest' }).map(t => t.id)).toEqual([0, 1, 2, 3])
+  })
+
+  test('orders same-day entries by creation order in both directions', () => {
+    const items = [twister(10, '2026-12-28', '먼저'), twister(11, '2026-12-28', '나중')]
+    expect(listTwisters(items, defaultListing).map(t => t.id)).toEqual([11, 10])
+    expect(listTwisters(items, { ...defaultListing, sort: 'oldest' }).map(t => t.id)).toEqual([10, 11])
   })
 
   test('filters by author and by literal, case-insensitive text', () => {

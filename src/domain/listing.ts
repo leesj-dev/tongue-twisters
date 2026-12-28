@@ -23,8 +23,8 @@ const textOf = (twister: Twister) => latestVersion(twister).text
 const lengthOf = (twister: Twister) => characterCount(textOf(twister))
 
 const comparators: Record<Sort, (a: Twister, b: Twister) => number> = {
-  newest: (a, b) => latestVersion(b).date.localeCompare(latestVersion(a).date),
-  oldest: (a, b) => latestVersion(a).date.localeCompare(latestVersion(b).date),
+  newest: (a, b) => latestVersion(b).date.localeCompare(latestVersion(a).date) || b.id - a.id,
+  oldest: (a, b) => latestVersion(a).date.localeCompare(latestVersion(b).date) || a.id - b.id,
   alphabetical: (a, b) => textOf(a).localeCompare(textOf(b), 'ko'),
   shortest: (a, b) => lengthOf(a) - lengthOf(b),
   longest: (a, b) => lengthOf(b) - lengthOf(a),
