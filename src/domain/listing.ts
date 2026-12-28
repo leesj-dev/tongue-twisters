@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { authorsOf, characterCount, firstDate, latestVersion, type TextRange, type Twister } from './twister'
+import { authorsOf, characterCount, latestVersion, type TextRange, type Twister } from './twister'
 
 export const sortLabels = {
   newest: '최신순',
@@ -23,8 +23,8 @@ const textOf = (twister: Twister) => latestVersion(twister).text
 const lengthOf = (twister: Twister) => characterCount(textOf(twister))
 
 const comparators: Record<Sort, (a: Twister, b: Twister) => number> = {
-  newest: (a, b) => firstDate(b).localeCompare(firstDate(a)),
-  oldest: (a, b) => firstDate(a).localeCompare(firstDate(b)),
+  newest: (a, b) => latestVersion(b).date.localeCompare(latestVersion(a).date),
+  oldest: (a, b) => latestVersion(a).date.localeCompare(latestVersion(b).date),
   alphabetical: (a, b) => textOf(a).localeCompare(textOf(b), 'ko'),
   shortest: (a, b) => lengthOf(a) - lengthOf(b),
   longest: (a, b) => lengthOf(b) - lengthOf(a),

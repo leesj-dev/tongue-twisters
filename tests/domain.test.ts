@@ -69,6 +69,14 @@ describe('listing', () => {
     expect(ids({ sort: 'shortest' })).toEqual([1, 2, 0])
   })
 
+  test('sorts by the latest version date rather than the first version date', () => {
+    const revised = twister(3, '2020-01-01', '원문')
+    revised.versions.push({ number: 2, date: '2026-01-01', author: '이승준', text: '새 버전' })
+    const items = [...twisters, revised]
+    expect(listTwisters(items, defaultListing).map(t => t.id)).toEqual([3, 1, 2, 0])
+    expect(listTwisters(items, { ...defaultListing, sort: 'oldest' }).map(t => t.id)).toEqual([0, 1, 2, 3])
+  })
+
   test('filters by author and by literal, case-insensitive text', () => {
     expect(ids({ author: '안진형' })).toEqual([1])
     expect(ids({ q: ' panda ' })).toEqual([2])
